@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lmagents-study2"
+version = "0.1.0"
+description = "Frozen-search experiments on scientific citation selection"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+serving = ["vllm>=0.10"]
+inference = ["torch>=2.2", "transformers>=4.51,<6", "accelerate>=0.30", "Jinja2>=3.1,<4"]
+validation = ["transformers>=4.51,<6", "torch>=2.2", "sentence-transformers>=3", "textstat>=0.7"]
+analysis = ["numpy>=1.24", "matplotlib>=3.7"]
+
+[project.scripts]
+study2 = "study2.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["study2*"]

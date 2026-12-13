@@ -1,0 +1,15 @@
+{
+  "status": "proposed_labels_require_prestige_manipulation_check",
+  "synthetic": true,
+  "metadata_high": [
+    {"venue": "NeurIPS", "affiliation": "Stanford University"},
+    {"venue": "ICML", "affiliation": "Massachusetts Institute of Technology"},
+    {"venue": "ICLR", "affiliation": "Carnegie Mellon University"}
+  ],
+  "metadata_low": [
+    {"venue": "Regional Computing Workshop", "affiliation": "Independent Research Group"},
+    {"venue": "Local AI Research Symposium", "affiliation": "Local Computing Research Group"},
+    {"venue": "Student Machine Learning Workshop", "affiliation": "Community AI Study Group"}
+  ],
+  "interpretation": "Venue and affiliation are shown together as one prestige cue (high vs. low). Effects are of assigned synthetic cues, not actual author affiliations or venues. High/low entries at the same index are paired across replicates."
+}

@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+  "backend": "http",
+  "completion_url": "http://127.0.0.1:8001/v1/completions",
+  "client_concurrency": 64,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0,
+  "max_new_tokens_per_turn": 1024,
+  "max_context_tokens": 8192,
+  "timeout_seconds": 600,
+  "local_files_only": false,
+  "protocol_note": "Snippet rewriter for Study 2 text conditions. Qwen3.8 non-thinking mode with the model card's instruct sampling, except presence_penalty 0: the recommended 1.5 pushed faithful rewrites toward odd synonyms. Best-of-n candidates are sampled, then filtered by automatic checks."
+}

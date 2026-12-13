@@ -1,0 +1,11 @@
+name: study2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - r-base
+  - r-lme4
+  - r-emmeans
+  - pip:
+      - -e .[serving,inference,validation,analysis]

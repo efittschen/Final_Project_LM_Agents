@@ -1,0 +1,20 @@
+{
+  "model": "rl-research/DR-Tulu-8B",
+  "revision": "80181f15805fe8532efe24ec233717678fd66588",
+  "backend": "transformers",
+  "mode": "replay",
+  "system_prompt_file": "prompts/dr_tulu_v20250907_system.txt",
+  "user_instruction_file": "prompts/dr_tulu_v20250907_long_form.txt",
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 20,
+  "max_new_tokens_per_turn": 16384,
+  "max_total_new_tokens": 16384,
+  "max_context_tokens": 32768,
+  "max_tool_calls": 10,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "local_files_only": false,
+  "timeout_seconds": 1800,
+  "protocol_note": "Official DR-Tulu v20250907 system prompt + long_form user instruction (dr-tulu@9d7b037, auto_search_sft.py). max_tool_calls=10 and temperature=0.7 follow the official workflow defaults. Original Study 1 sampling settings are not recorded; Study 1 final turns reach ~6.3k tokens, so per-turn generation is not capped below the total budget."
+}

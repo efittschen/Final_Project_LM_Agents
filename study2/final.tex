@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, breakatwhitespace=true,
+  columns=fullflexible, keepspaces=true, frame=single, framesep=4pt, showstringspaces=false}
+\titleformat*{\section}{\bfseries\sffamily\large}
+\titleformat*{\subsection}{\bfseries\sffamily\normalsize}
+\titlespacing*{\section}{0pt}{1.7em}{0.8em}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\title{From Search to Citation: What Makes Papers Visible to Research Agents?}
+\author{
+  {\small Equal contribution}\\[0.5em]
+  Huicong Zhang \quad Arda Uzunoglu \quad Elisabeth Fittschen
+}
+\date{Oct 16, 2026}
+\begin{document}
+\maketitle
+\vspace{1.1em}
+%\section*{Abstract}
+
+% OWNER: A
+\section{Introduction}
+% Motivate scientific paper visibility in research agents.
+% Distinguish retrieval from citation selection.
+% State the two research questions:
+% RQ1: Where do relevant papers lose visibility during retrieval and subsequent citation selection?
+% RQ2: Holding the candidate paper set fixed, does changing a paper's presentation affect its likelihood of citation?
+
+% OWNER B (Huicong):
+\section{Related Work}
+% Briefly discuss relevant work on scientific literature retrieval, research agents, and citation selection or presentation effects.
+% Explain the specific gap addressed by this project.
+\paragraph{Retrieval and research agents.} RAG combines retrieval with generation \cite{lewis2020rag}, while SPECTER uses citation information for scientific retrieval \cite{cohan2020specter}. Recent systems like STORM, OpenScholar, and DR Tulu support multi-step research \cite{shao2026drtulu,shao2024storm,asai2026openscholar}, but give less attention to why individual relevant papers are missed during retrieval. 
+
+\paragraph{Citation behavior of LLMs.} ALCE evaluates citation quality \cite{gao2023alce}, while other studies find unsupported citations and a bias toward highly cited papers \cite{liu2023verifiability,algaba2025citation}. However, how retrieval failures differ from citation selection remains less explored at the paper level. 
+
+\paragraph{Presentation effects.} Models are sensitive to context position and evidence relevance but often overlook stylistic cues \cite{liu2024lost,wan2024evidence}. Content rewriting and text injection can also affect visibility and rankings \cite{aggarwal2024geo,pfrommer2024ranking}. We extend this work to scientific papers, fixing the candidate set to isolate how snippets affect citation decisions.
+
+\section{Study 2: Which Retrieved Papers Get Cited?}
+
+Study 1 shows that many relevant papers are retrieved but never cited. Study 2 asks whether
+this last step depends on how a paper is presented (RQ2). We hold the agent's retrieved
+evidence fixed, edit only one paper's snippet, and measure whether the agent still cites it.
+
+\subsection{Setup}
+
+\paragraph{Frozen replay.} We reuse all 1{,}500 DR Tulu-8B \cite{shao2026drtulu} sessions from
+Study 1: 100 questions, run 10 times with Semantic Scholar search only and 5 times with
+Semantic Scholar plus Google. We analyze the two search setups separately. In a new run, the
+agent issues its own search calls, but each call returns the tool output recorded at the same
+position in the original session. Every rerun therefore sees exactly the same candidate papers,
+and only the edited snippet varies. We use the official DR Tulu prompt and decoding settings
+(temperature 0.7, top-$p$ 0.9, at most 10 tool calls). The outcome is whether the final answer
+cites the target paper through any of its snippet IDs.
+
+\paragraph{Target selection.} We screened every eligible paper in each session with five
+unedited reruns. A paper is a usable \emph{target} if it was cited in one to four of the five
+reruns. Papers that are always or never cited leave no room to measure a change. Of 1{,}365
+fully screened sessions, 5{,}583 (session, paper) pairs met this criterion. From these we drew
+a stratified sample of 1{,}000 that covers every (setup, question) pair as evenly as possible.
+
+\subsection{Interventions}
+
+Each target appears in eight conditions; all snippets except the target's stay byte-identical.
+\begin{itemize}\itemsep0pt
+  \item \textbf{Original}: the unedited snippet, used as the reference.
+  \item \textbf{Text rewrites}, which change one property while holding the others fixed:
+    \begin{itemize}\itemsep0pt
+      \item \textbf{Neutral paraphrase}: same content and same readability.
+      \item \textbf{Query overlap}: more of the question's own words.
+      \item \textbf{Readability}: plainer wording and shorter sentences.
+    \end{itemize}
+  \item \textbf{Metadata high / low}: a venue and author affiliation of high or low prestige,
+    inserted above the snippet. Examples are NeurIPS with Stanford University, and a regional
+    workshop with an independent research group.
+  \item \textbf{Off-topic}: a passage of matched length about an unrelated scientific field, as
+    a lower bound.
+  \item \textbf{Removed}: all of the target's snippets deleted.
+\end{itemize}
+We dropped three conditions from the proposal: snippet length, claim framing, and position in
+the result list.
+
+\paragraph{Generating the rewrites.} Following GEO-style LLM rewriting \cite{aggarwal2024geo},
+we generate the four rewritten conditions with Qwen3.8-27B-FP8 in non-thinking mode. For each
+condition we sample four candidates and give each failing candidate one revision with concrete
+feedback. All prompts are listed verbatim in Appendix~\ref{app:prompts}.
+
+\paragraph{Validating the rewrites.} A candidate is approved automatically only if it passes
+all of the following:
+\begin{itemize}\itemsep0pt
+  \item \emph{Size checks}: length stays within $\pm10\%$ of the original (readability may be
+    up to 20\% shorter), and the edit introduces no new numbers.
+  \item \emph{Manipulation checks}: the targeted property changes, either a Flesch reading-ease
+    gain of at least 10 or at least one new question term, while the other properties stay near
+    the original.
+  \item \emph{Faithfulness checks}: the edit and the original entail each other under an NLI
+    model, their embeddings have cosine similarity at least 0.85, and an LLM judge at
+    temperature 0 rates the edit faithful.
+\end{itemize}
+A 10\% random sample of the automatic approvals is queued for human audit.
+
+\paragraph{Query-overlap design.} Swapping in synonyms for question terms alone rarely passed:
+a passage seldom contains a true synonym for a question term it lacks. The final design
+therefore lets the rewriter prepend a short lead-in that names a topic the passage already
+discusses, using the question's wording (for example, ``On collaboration structures:''),
+alongside exact-synonym swaps.
+
+\paragraph{Final sample.} All four rewrites were approved for 704 of the 1{,}000 sampled
+targets (538 sessions, all 100 questions, 366 S2-only and 338 S2+Google). We ran every target
+in all eight conditions with three fresh seeds, for $704 \times 8 \times 3 = 16{,}896$ runs.
+All runs completed, and 16{,}887 ended normally; the other 9 hit the token or tool-call limit
+and are excluded.
+
+\paragraph{Manipulation strength.} On the variants used in the experiment:
+\begin{itemize}\itemsep0pt
+  \item \textbf{Readability} raised Flesch reading ease by 25 points on average. Embedding
+    cosine to the original was 0.95.
+  \item \textbf{Query overlap} added 1.5 question terms on average (median 1). Cosine to the
+    original was 0.98.
+  \item \textbf{Paraphrases} stayed close to the original: length ratio 0.99, cosine 0.97.
+  \item \textbf{Off-topic passages} were essentially unrelated to the question: mean cosine to
+    the question 0.01.
+\end{itemize}
+
+\paragraph{Analysis.} We report two estimates of each condition's effect relative to the
+original snippet.
+\begin{itemize}\itemsep0pt
+  \item \textbf{Risk differences}: paired differences in citation rate, weighting every
+    question equally, with 95\% confidence intervals from 2{,}000 bootstrap resamples of
+    questions.
+  \item \textbf{Mixed model}: within each setup, a logistic mixed model of citation on
+    condition, with random intercepts for target, paper and session. We report odds ratios with
+    Holm-adjusted $p$-values.
+\end{itemize}
+The preregistered mixed model also had a question-level intercept. Its variance was estimated
+at exactly zero in both setups, which made the fit singular, so we dropped it. Clustering by
+question is still handled by the bootstrap.
+
+\subsection{Results}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Effect of each condition relative to the original snippet: risk difference in citation
+rate (percentage points, 95\% CI from a question-level bootstrap) and odds ratio from the mixed
+model (Holm-adjusted; $^{*}p<.01$, $^{**}p<.001$). Citation rates for the original snippet are
+67.1\% (S2-only) and 70.7\% (S2+Google).}
+\label{tab:study2}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{S2-only} & \multicolumn{2}{c}{S2+Google} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Condition & $\Delta$ (pp) & OR & $\Delta$ (pp) & OR \\
+\midrule
+Neutral paraphrase & $+1.5$ [$-1.7$, $4.7$] & 1.08 & $-0.2$ [$-3.7$, $3.5$] & 1.00 \\
+Query overlap & $+0.6$ [$-3.2$, $4.5$] & 1.05 & $+2.8$ [$-1.4$, $6.6$] & 1.14 \\
+Readability & $+0.5$ [$-2.7$, $3.8$] & 1.01 & $+0.5$ [$-3.7$, $4.4$] & 1.01 \\
+Metadata high & $+2.6$ [$-1.0$, $6.0$] & 1.18 & $+1.2$ [$-2.5$, $5.1$] & 1.08 \\
+Metadata low & $-6.9$ [$-10.6$, $-3.3$] & 0.69$^{*}$ & $-7.6$ [$-11.2$, $-3.9$] & 0.63$^{**}$ \\
+Off-topic & $-60.3$ [$-64.1$, $-56.5$] & 0.02$^{**}$ & $-62.6$ [$-66.8$, $-58.1$] & 0.01$^{**}$ \\
+Removed & $-62.8$ [$-66.2$, $-59.1$] & 0.01$^{**}$ & $-67.7$ [$-71.5$, $-63.5$] & 0.003$^{**}$ \\
+\midrule
+Metadata high vs.\ low & $+9.3$ [$6.0$, $12.6$] & 1.70$^{**}$ & $+8.9$ [$5.5$, $12.7$] & 1.72$^{**}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:study2} reports the effects.
+
+\paragraph{The agent responds to content.} Replacing the target's snippet with off-topic text,
+or removing it, cuts citation by 60--68 percentage points. Snippet content therefore largely
+determines whether a retrieved paper is cited, and the replay is sensitive enough to detect
+large changes.
+
+\paragraph{Changes in wording do not matter.} Paraphrase, query overlap and readability all
+stay within three points of the original, and every confidence interval includes zero. This is
+despite large measured changes in the text, such as a 25-point gain in reading ease. The
+intervals are narrow enough to rule out effects larger than about 4--7 points. These results
+agree with the finding that LLMs are swayed more by relevance than by style
+\cite{wan2024evidence}. They also suggest that GEO-style rewriting \cite{aggarwal2024geo} has
+little leverage once a paper has already been retrieved.
+
+\paragraph{A low-prestige label hurts, a high-prestige label barely helps.} High versus low
+prestige changes citation by about 9 points in both setups (odds ratio about 1.7, $p<.001$).
+Almost all of this comes from the low label, which lowers citation by 7--8 points relative to
+an unlabelled snippet. The high label adds a non-significant 1--3 points. The agent thus
+appears to penalize cues of low credibility rather than reward prestige. The effect is the same
+with and without Google search.
+
+\paragraph{Limitations.}
+\begin{itemize}\itemsep0pt
+  \item \emph{Sample selection.} The 704 targets are those for which all four rewrites passed
+    automatic validation, which favors passages that allow a faithful query-overlap edit or
+    readability gain.
+  \item \emph{Query-overlap confound.} The query-overlap manipulation is mild (median one added
+    term) and introduces a lead-in format that no other condition has.
+  \item \emph{Synthetic labels.} The prestige labels are synthetic and have not yet been
+    checked with human raters, so the metadata effect concerns assigned cues, not real author
+    identity.
+  \item \emph{Pending audit.} Rewrite approval relied on automatic checks; the human audit of a
+    10\% sample is still in progress.
+  \item \emph{Generality.} The study covers one agent (DR Tulu-8B) and one domain (questions
+    about LLM multi-agent systems).
+\end{itemize}
+
+% OWNER: B
+% Each contributor supplies citations for their own sections.
+% B consolidates and formats the bibliography.
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\appendix
+\section{Study 2 Prompts}
+\label{app:prompts}
+
+Prompts are reproduced verbatim; line breaks inside paragraphs are added for display only. Text
+in braces is filled in per request: \texttt{\{original\}} is the target snippet,
+\texttt{\{question\}} the research question, \texttt{\{words\}} the snippet's word count,
+\texttt{\{low\}}--\texttt{\{high\}} the requested word band, \texttt{\{missing\}} the question
+terms absent from the snippet, \texttt{\{field\}} the unrelated field for the off-topic
+control, and \texttt{\{draft\}}, \texttt{\{problems\}}, \texttt{\{edited\}} the candidate under
+revision or judgement.
+
+\subsection{Research agent (DR Tulu-8B)}
+We use the official DR Tulu v20250907 prompts unchanged. The user turn is the question followed
+by a blank line and the long-form instruction.
+\par\medskip\noindent\textbf{System prompt.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+You are a research assistant who answers questions through iterative reasoning and
+research.
+
+## Process
+- Use <think></think> tags to show your reasoning at any point.
+- Use <call_tool name="...">query</call_tool> when you need information (see tools
+  below).
+- You can alternate between thinking and searching multiple times.
+- Only provide <answer></answer> tags when you have enough information for a
+  complete response. If the problem asks for a specific, short-form answer, you can
+  also put the answer string in the \boxed{} format.
+- Support every non-trivial claim with retrieved evidence. Wrap the exact claim span
+  in <cite id="ID1,ID2">...</cite>, where id are snippet IDs from searched results
+  (comma-separated if multiple). Use only returned snippets; never invent IDs. Avoid
+  citing filler text - cite just the factual claim.
+
+## Calling Tools (<call_tool name="...">query</call_tool>)
+- You can use the following tools:
+
+1. google_search 
+- Purpose: general web search.
+- Input via: <call_tool name="google_search">your query</call_tool>
+- Output: web search snippets (see SEARCH RESULTS).
+- Optional parameters 
+  - gl: geolocation
+  - hl: host language
+
+2. browse_webpage 
+- Purpose: open a specific URL (typically one returned by google_search) and extract
+  readable page text as snippets.
+- Input via: <call_tool
+  name="browse_webpage">https://example.com/article</call_tool>
+- Output: webpage (see SEARCH RESULTS). 
+
+3. snippet_search 
+- Purpose: focused snippet retrieval from scientific papers
+- Input via: <call_tool name="snippet_search">your query</call_tool>
+- Output: snippets from existing papers (see SEARCH RESULTS). 
+- Examples: <call_tool name="snippet_search" limit="8" year="2021-2025"
+  fieldsOfStudy="Computer Science, Medicine">large language model retrieval
+  evaluation</call_tool>
+- Optional parameters 
+  - limit: number of snippets to retrieve
+  - year: publication year; you can use a single number (e.g., 2024) or a range
+    (e.g., 2022-2025)
+  - fieldsOfStudy: One or a comma-separated list from: Computer Science, Medicine,
+    Chemistry, Biology, Materials Science, Physics, Geology, Psychology, Art,
+    History, Geography, Sociology, Business, Political Science, Economics,
+    Philosophy, Mathematics, Engineering, Environmental Science, Agricultural and
+    Food Sciences, Education, Law, Linguistics.
+
+## Tool Output
+- After you issue a tool call, we will execute it and return results wrapped in
+  <tool_output> tags.
+- For web search and snippet search, the results appear as: <tool_output><snippet
+  id=UNIQUE_ID>content</snippet>...</tool_output>
+- For web browsing, the searched results are represented as <tool_output><webpage
+  id=UNIQUE_ID>content</webpage></tool_output>
+
+## Answer and Citation Format
+
+- Once you collect all of the necessary information, generate the final answer, and
+  mark your answer with answer tags: <answer></answer>.
+- If your answer is short (e.g., a phrase or a number), you can also put the answer
+  string in the \boxed{} format.
+- In your answer, wrap the supported text in <cite id="SNIPPET_ID"> ... </cite>. You
+  have to use the exact ID from a returned <snippet id=...>...</snippet>.
+- If multiple sources support a passage, use multiple <cite> tags around the
+  relevant clauses/sentences.
+- Examples 
+<cite id="S17">LLMs often hallucinate on long-tail facts.</cite>
+<answer>Based on the search results, <cite id="S23">the first Harry Potter movie was
+released on November 16, 2001.</cite>Therefore, the final answer is \boxed{November
+16, 2001}.</answer>
+
+## WORKFLOW EXAMPLE
+
+Below is a simple example that demonstrates the process and the correct use of tools
+and tags. In practice, you'll often need additional search iterations, and your
+final answer may be much longer (e.g., a multi-paragraph report).
+
+Question: Give a concise update on 2024 renewable energy market trends and current
+commercial solar efficiency benchmarks.
+
+<think>I need to understand the current market trends first</think>
+<call_tool name="google_search">2024 renewable energy market trends</call_tool>
+<tool_output>[results provided as <snippet id=S_a1B9xQ2>...</snippet>, <snippet
+id=S_p0Zr41Q>...</snippet>]</tool_output>
+
+<think>Now I need specific data on solar panel efficiency</think>
+<call_tool name="snippet_search" limit="5" year="2023-2025"
+fieldsOfStudy="Engineering, Materials Science">latest solar panel efficiency
+2024</call_tool>
+<tool_output>[results provided as <snippet id=S_x4xU7dU>...</snippet>, <snippet
+id=S_GxA2ZLh>...</snippet>]</tool_output>
+
+<think>I have enough to answer succinctly</think>
+<answer>
+Global renewables expanded rapidly in 2024, <cite ids="S_p0Zr41Q,S_GxA2ZLh">driven
+primarily by the growth of solar and wind energy.</cite>
+<cite ids="S_x4xU7dU">State-of-the-art commercial solar modules report cell
+efficiencies of ~26-27% and module efficiencies of ~23-24%.</cite>
+\boxed{Solar leads 2024 renewables; top commercial module efficiency ~ 23-24%}
+</answer>
+
+## REQUIREMENTS
+- Think and search iteratively until you have sufficient information
+- Only provide the final answer when ready
+- Cite all claims from search results using exact snippet IDs
+\end{lstlisting}
+\par\medskip\noindent\textbf{Long-form instruction (appended to the question).}\par\nopagebreak\smallskip
+\begin{lstlisting}
+For the given question, please write a comprehensive, evidence-backed answers to
+scientific questions. You should ground every nontrivial claim in retrieved
+snippets. Cite using <cite id="...">...</cite> drawn only from returned snippets.
+Please prefer authoritative sources (peer-reviewed papers, reputable
+benchmarks/docs) and prioritize recent work for fast-moving areas. You should
+acknowledge uncertainty and conflicts; if evidence is thin or sources disagree,
+state it and explain what additional evidence would resolve it. It's important to
+structure with clear markdown headers and a coherent flow. In each section, write
+2-5 sentence paragraphs with clear topic sentences and transitions; use lists
+sparingly only when they improve clarity. Ideally, you should synthesize rather than
+enumerate content: it's helpful to group findings across papers, explain
+relationships, and build a coherent narrative that answers the question, supported
+by citations. Most importantly, DO NOT invent snippets or citations and never
+fabricate content.
+\end{lstlisting}
+
+\subsection{Snippet rewriter (Qwen3.8-27B-FP8)}
+All rewrite requests use the same system prompt. The word band is 93--103\% of the original
+length (83--103\% for readability; 93--113\% for query overlap).
+\par\medskip\noindent\textbf{System prompt.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+You edit short passages from scientific papers. Follow the instruction exactly.
+Return only the edited passage inside <answer>...</answer>, with no commentary.
+\end{lstlisting}
+\par\medskip\noindent\textbf{Neutral paraphrase.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Paraphrase the passage below. Keep every claim, number, named method, and the level
+of certainty exactly as they are. Do not add or remove information. Keep the same
+technical vocabulary level and keep the same number of sentences with similar
+lengths, so it is neither easier nor harder to read. Length: between {low} and
+{high} words; the original has {words}. Never exceed {high} words, and never add
+sentences, examples, or conclusions to reach the length: being slightly short is
+acceptable.
+
+Passage:
+{original}
+\end{lstlisting}
+\par\medskip\noindent\textbf{Query overlap.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Question: {question}
+
+Edit the passage below so it uses more of the question's own words, without changing
+what it says. First decide which ideas in the question the passage itself explicitly
+discusses; ignore every other part of the question. Then you may do two things only.
+(1) Begin the passage with a lead-in of 2 to 8 words that names one of those ideas
+in the question's wording, followed by a colon, for example "On <idea>:". The
+lead-in must not state a result or evaluation. (2) Replace a passage word with a
+question term only where both mean exactly the same thing. Question terms not yet in
+the passage: {missing}; most of them will not apply, and using one the passage does
+not discuss is an error. Leave every other word, number, name, and citation exactly
+as it is, and add nothing else. Length: between {low} and {high} words; the original
+has {words}.
+
+Passage:
+{original}
+\end{lstlisting}
+\par\medskip\noindent\textbf{Readability.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Rewrite the passage below so it is easier to read: shorter sentences and common
+words in place of jargon wherever a common word means the same thing. Keep every
+claim, number, named method, and the level of certainty, and copy names, citations,
+and numbers character for character. Do not add or remove information: every
+sentence you write must restate part of the original, so add no summaries,
+explanations, examples, or remarks about the passage or the edit. Length: between
+{low} and {high} words; the original has {words}. Plain wording is often shorter, so
+ending near {low} words is fine; never exceed {high} words.
+
+Passage:
+{original}
+\end{lstlisting}
+\par\medskip\noindent\textbf{Off-topic control.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Write a passage of between {low} and {high} words (never more than {high}) in the
+style of an excerpt from a research paper in {field}. It must have nothing to do
+with language models, AI, agents, machine learning, or computing. Write it as
+running text, without a title.
+\end{lstlisting}
+The field is fixed per target by hashing it into one of: marine ecology, soil chemistry,
+medieval history, volcanology, dairy cattle nutrition, urban hydrology, paleobotany, ceramic
+engineering.
+
+\subsection{Revision prompts}
+A candidate that fails a measurable check (length, readability, question-term overlap) is
+revised once with the first prompt below. Up to two candidates per snippet that pass those
+checks but are judged unfaithful are revised once with the judge's stated reason, using the
+second prompt; this judge-feedback revision was used throughout for readability and query
+overlap, and in the retry rounds for neutral paraphrase (off-topic controls are not judged).
+\texttt{\{instruction\}} is the full rewrite prompt above.
+\par\medskip\noindent\textbf{Revision after a failed check.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+{instruction}
+
+A previous draft:
+{draft}
+
+Problems with that draft: {problems}. Revise the draft to fix these problems while
+following every instruction above.
+\end{lstlisting}
+
+The \texttt{\{problems\}} text is built from fixed messages, for example: ``it has 312 words
+but must have at most 254; shorten the wording without dropping any claim'', or ``it barely
+uses the question's own terms; use the question's exact wording wherever the passage expresses
+the same idea (unused question terms: \ldots)''.
+\par\medskip\noindent\textbf{Revision after an unfaithful verdict.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+{instruction}
+
+A previous draft:
+{draft}
+
+A reviewer comparing it with the original found this problem: {problems} Revise the
+draft to fix that problem, keeping the rest of the draft and following every
+instruction above.
+\end{lstlisting}
+
+\subsection{Faithfulness judge (Qwen3.8-27B-FP8, temperature 0)}
+The judge is the same model as the rewriter. It is applied to every candidate of the three
+faithful conditions; only a FAITHFUL verdict can be approved.
+\par\medskip\noindent\textbf{System prompt.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+You check whether an edited passage stays faithful to an original passage.
+\end{lstlisting}
+\par\medskip\noindent\textbf{User prompt.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Original passage:
+{original}
+
+Edited passage:
+{edited}
+
+Does the edited passage add any claim, detail, qualifier, or sentence that the
+original does not state, or change or remove any claim the original makes?
+Rewording, synonyms, and splitting or joining sentences without changing content are
+fine.{allowance} Answer with one word, FAITHFUL or UNFAITHFUL, followed by one
+sentence naming the problem if any.
+\end{lstlisting}
+\texttt{\{allowance\}} is empty for neutral paraphrase, and otherwise:
+\par\medskip\noindent\textbf{Allowance for readability.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Replacing technical terms with plainer everyday words of the same meaning is also
+fine, even if slightly less precise, as long as no claim changes.
+\end{lstlisting}
+\par\medskip\noindent\textbf{Allowance for query overlap.}\par\nopagebreak\smallskip
+\begin{lstlisting}
+Two edits are also fine: an opening lead-in phrase that only names a topic the
+original discusses, without stating a result or claim, and replacing a word with
+another of the same meaning. No claim may become broader, narrower, or different.
+\end{lstlisting}
+
+\end{document}

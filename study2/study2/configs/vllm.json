@@ -1,0 +1,20 @@
+{
+  "model": "rl-research/DR-Tulu-8B",
+  "revision": "80181f15805fe8532efe24ec233717678fd66588",
+  "backend": "http",
+  "completion_url": "http://127.0.0.1:8000/v1/completions",
+  "client_concurrency": 32,
+  "mode": "replay",
+  "system_prompt_file": "prompts/dr_tulu_v20250907_system.txt",
+  "user_instruction_file": "prompts/dr_tulu_v20250907_long_form.txt",
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 20,
+  "max_new_tokens_per_turn": 16384,
+  "max_total_new_tokens": 16384,
+  "max_context_tokens": 32768,
+  "max_tool_calls": 10,
+  "timeout_seconds": 1800,
+  "local_files_only": false,
+  "protocol_note": "Official DR-Tulu v20250907 system prompt + long_form user instruction (dr-tulu@9d7b037, auto_search_sft.py), served by vLLM. max_tool_calls=10 and temperature=0.7 follow the official workflow defaults. Do not mix engine results."
+}

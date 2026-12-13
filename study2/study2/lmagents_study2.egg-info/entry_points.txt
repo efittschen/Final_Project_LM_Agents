@@ -1,0 +1,2 @@
+[console_scripts]
+study2 = study2.cli:main
