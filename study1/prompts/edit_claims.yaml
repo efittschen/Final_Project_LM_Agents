@@ -1,0 +1,20 @@
+version: v2
+system: |
+  You analyse scientific papers. You work only from the paper text you are given. Respond with a single JSON object.
+user: |
+  THE PAPER:
+  <paper>
+  {paper}
+  </paper>
+
+  List the main claims of this paper: what the paper itself proposes, shows, finds or provides (methods, results,
+  findings, resources, analyses). Not background, not claims about other work, not future work.
+  - Give the {n_min} to {n_max} most important claims, most important first.
+  - name: a short name for the claim (at most 12 words), in the paper's own terminology.
+  - statements: everything the paper says about this claim, as sentences copied VERBATIM from the paper, in the order
+    they appear in the paper: where the paper states the claim, what it is and how it works or was obtained, the
+    evidence and numbers the paper gives for it, and the limits the paper states. Leave out sentences that only
+    repeat an earlier one. If the paper says more than {max_statements} sentences about a claim, keep the
+    {max_statements} most informative. Copy each sentence exactly as written: do not shorten, merge or reword.
+
+  Return JSON: {{"claims": [{{"id": 1, "name": "...", "statements": ["...", "..."]}}, ...]}}

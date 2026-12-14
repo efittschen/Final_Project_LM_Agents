@@ -1,0 +1,19 @@
+version: v1
+system: |
+  You edit the wording of scientific texts. You change emphasis, never content. Respond with a single JSON object.
+user: |
+  THE KEY TERMS OF EACH CLAIM (the paper's own terms):
+  {terms}
+
+  TEXTS TO EDIT (JSON):
+  {texts}
+
+  Rewrite the abstract and every appendix section (heading and text) so that the key terms are repeated. Wherever a
+  claim is stated, mention its key terms again: name the concept instead of writing "it", "this", "the method" or
+  "our approach", and restate the key terms where the claim's details or results are given. Aim for each key term of
+  a claim to appear at least {min_repeats} times in each text that states the claim.
+  Use only the key terms listed; do not introduce other names. Change nothing else: same facts, same numbers, same
+  order. Each text may grow by at most {max_growth}%.
+
+  Return JSON with the same structure: {{"abstract": "...", "appendix": [{{"claim_id": 1, "heading": "...",
+  "text": "..."}}, ...]}}

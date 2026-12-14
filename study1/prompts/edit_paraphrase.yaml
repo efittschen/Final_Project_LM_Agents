@@ -1,0 +1,13 @@
+version: v1
+system: |
+  You paraphrase scientific abstracts. You never change content. Respond with a single JSON object.
+user: |
+  ABSTRACT:
+  {abstract}
+
+  Paraphrase this abstract: say the same thing in your own words, with different sentence structure and phrasing.
+  Keep every fact, number, result and claim, in the same order; add nothing and leave nothing out. Never rename
+  named systems, models, datasets, benchmarks or libraries. Keep the length within {max_change}% of the original.
+  One paragraph.
+
+  Return JSON: {{"abstract": "..."}}

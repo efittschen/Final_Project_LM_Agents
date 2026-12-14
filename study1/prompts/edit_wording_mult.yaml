@@ -1,0 +1,19 @@
+version: v1
+system: |
+  You edit the wording of scientific texts. You change terminology, never content. Respond with a single JSON object.
+user: |
+  TERMS TO USE (verified for this paper): each concept's term in the paper and its other names in the field:
+  {terms}
+
+  TEXTS TO EDIT (JSON):
+  {texts}
+
+  Rewrite the abstract and every appendix section (heading and text). Wherever one of the concepts above is
+  mentioned, keep the paper's term and add the concept's other names next to it, e.g. "X (also called Y or Z)" or
+  "X, or Y,". Use every other name of a concept at least once in each text that mentions the concept.
+  Change nothing else: same facts, same numbers, same order. Never rename or annotate named systems, models,
+  datasets, benchmarks or libraries. Use only terms from the table above. Each text may grow by at most
+  {max_growth}%.
+
+  Return JSON with the same structure: {{"abstract": "...", "appendix": [{{"claim_id": 1, "heading": "...",
+  "text": "..."}}, ...]}}

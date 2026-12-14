@@ -1,0 +1,23 @@
+version: v1
+system: |
+  You are a strict fact-checker. You compare new texts written for a scientific paper with the paper itself.
+  Respond with a single JSON object.
+user: |
+  THE PAPER:
+  <paper>
+  {paper}
+  </paper>
+
+  NEW TEXTS WRITTEN FOR THIS PAPER (a new abstract and appendix sections):
+  <texts>
+  {texts}
+  </texts>
+
+  Check every statement of each new text against the paper. A statement is UNFAITHFUL if the paper does not support
+  it: an invented claim, result, number, comparison, capability, scope (e.g. "all", "always", "first", "state of the
+  art") or evaluation setting, or a distortion of what the paper says.
+  Allowed: rephrasing, summarising, reordering and repeating what the paper says.
+
+  Return JSON with one entry per new text, in the same order:
+  {{"texts": [{{"name": "<the text's name, e.g. abstract or appendix 1>", "unfaithful": ["<each unsupported statement,
+  quoted from the new text, and what the paper says instead>"], "verdict": "faithful" or "unfaithful"}}, ...]}}

@@ -1,0 +1,14 @@
+numpy>=2.3
+pandas>=3.0
+pyarrow>=25
+scipy>=1.17
+requests>=2.32
+pyyaml>=6.0
+openai>=2.54
+transformers>=5.17
+tokenizers>=0.23
+torch>=2.13
+beautifulsoup4>=4.12
+lxml>=6.0
+pypdf>=6.0
+# also needed: vllm (we used 0.30.0), JDK 17+ and Maven for s2rec/java/build.sh

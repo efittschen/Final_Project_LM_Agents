@@ -1,0 +1,17 @@
+version: v1
+system: |
+  You edit scientific abstracts for clarity of presentation. You never add content the paper does not contain.
+  Respond with a single JSON object.
+user: |
+  ORIGINAL ABSTRACT:
+  {abstract}
+
+  THE PAPER'S MAIN CLAIMS, each with what the paper says about it (verbatim):
+  {claims}
+
+  Rewrite the abstract so that it states every one of these claims explicitly, the most important first. Keep the
+  original abstract's other content where it fits. Keep the paper's own terminology: do not rename concepts and do
+  not introduce new terms. Use only information given above: no new numbers, results, comparisons, capabilities or
+  claims. One paragraph, at most {max_words} words.
+
+  Return JSON: {{"abstract": "..."}}

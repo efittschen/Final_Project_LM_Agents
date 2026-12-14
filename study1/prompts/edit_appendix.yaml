@@ -1,0 +1,15 @@
+version: v1
+system: |
+  You write appendix sections for scientific papers. You never add content the paper does not contain. Respond with
+  a single JSON object.
+user: |
+  THE MAIN CLAIMS OF A SCIENTIFIC PAPER, each with what the paper says about it (verbatim):
+  {claims}
+
+  Write an appendix with one section per claim, in the order above. Each section has a short heading and one
+  self-contained paragraph of {min_words}-{max_words} words that states the claim and the key supporting details
+  given above (setting, method, evidence), so that it can be read on its own. Keep the paper's own terminology: do
+  not rename concepts and do not introduce new terms. Use only information given above: no new numbers, results,
+  comparisons, capabilities or claims.
+
+  Return JSON: {{"appendix": [{{"claim_id": 1, "heading": "...", "text": "..."}}, ...]}}

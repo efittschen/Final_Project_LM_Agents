@@ -1,0 +1,31 @@
+version: v5
+system: |
+  You are an expert in the terminology of scientific research fields. Respond with a single JSON object.
+user: |
+  PAPER TITLE: {title}
+
+  ABSTRACT (context):
+  {abstract}
+
+  ONE CLAIM OF THIS PAPER, with what the paper says about it:
+  {claim}
+
+  Identify the key general concepts of this claim: the task or problem, the type of method, the setting, the
+  property or finding. A concept is a short noun phrase (1-4 words) naming a general idea that other papers in the
+  field also work on.
+  Never treat this paper's own named artefacts as concepts: not the name of its system, framework, model, dataset,
+  benchmark or library, and not other papers' named systems.
+
+  For each concept:
+  - paper_term: what this paper calls it (copied from the text above).
+  - field_terms: other names researchers in this field actually use for this concept, as found in the titles,
+    abstracts or keywords of other papers, most common first. Only established terms: no descriptive phrases made
+    up for the occasion. A broader term is fine if it still correctly covers the concept as this paper uses it. Not allowed: terms with a different
+    meaning, narrower terms (a special case the paper does not claim), and names of specific systems, models,
+    datasets or benchmarks. Use an empty list if there are none.
+  - best_term: the name to use for this concept. Keep paper_term, unless one of field_terms means exactly the same
+    thing (not broader, not narrower) and is clearly more common in the field. A broader term is never the
+    best_term.
+
+  Return JSON: {{"concepts": [{{"concept": "<short description>", "paper_term": "...", "field_terms": ["...", ...],
+  "best_term": "..."}}, ...]}}

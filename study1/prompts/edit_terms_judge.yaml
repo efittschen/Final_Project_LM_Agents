@@ -1,0 +1,30 @@
+version: v4
+system: |
+  You are a strict expert in scientific terminology. You check whether proposed alternative names for a concept
+  mean that concept. Respond with a single JSON object.
+user: |
+  PAPER TITLE: {title}
+
+  ABSTRACT (context):
+  {abstract}
+
+  CLAIM OF THIS PAPER, with what the paper says about it:
+  {claim}
+
+  PROPOSED TERMS (JSON):
+  {concepts}
+
+  For each concept, check every term in field_terms against the concept as this paper uses it. Accept a term only
+  if both hold:
+  1. it is an established name that researchers in this field actually use, one you would expect to find in other
+     papers' titles, abstracts or keywords (not a descriptive phrase made up for the occasion);
+  2. a researcher who searches for this term would find papers about this concept as this paper uses it: the term
+     is an equivalent name, or a broader term that still correctly covers the concept.
+  Reject the term otherwise, in particular if it names a different method, task, setting or field, even if it
+  sounds related; if it is narrower (a special case the paper does not claim); or if it is the name of a specific
+  system, model, dataset or benchmark.
+  For each accepted term, also say whether it is "equivalent" (means exactly the same thing) or "broader".
+
+  Return JSON with one entry per concept, in the same order:
+  {{"concepts": [{{"paper_term": "...", "accepted": [{{"term": "...", "relation": "equivalent" or "broader"}}, ...],
+  "rejected": ["<rejected field terms>"]}}, ...]}}
