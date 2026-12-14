@@ -1,0 +1,100 @@
+How do LLM-based agent systems represent and interact with shared environments during collaborative problem solving?
+How do role profiles and agent specialization affect the division of labor in LLM-based teams?
+How do LLM agent teams organize communication across decentralized and hierarchical structures?
+How do language-based interactions and structured messages change the effectiveness of multi-agent collaboration?
+How can feedback, reflection, and iterative dialogue improve the collective capabilities of LLM agents?
+How do LLM multi-agent systems organize collaborative coding workflows from specification to testing?
+How do multi-agent debate and critique improve factual reasoning and answer reliability?
+How do LLM-powered agent societies simulate social behavior and emergent group dynamics?
+How do LLM agent teams coordinate scientific investigation, experimentation, and evidence checking?
+How are goals, capabilities, and initial responsibilities assigned to agents at the start of a collaborative workflow?
+How can multiple LLM agents integrate observations from tools, users, and changing environments?
+How do shared and private memories support coherent decisions across long multi-agent sessions?
+How do LLM agent teams decompose long tasks into plans that can be revised after failures?
+How can message routing and dialogue policies reduce coordination breakdowns among agents?
+How do LLM multi-agent systems retain group experience to improve behavior across repeated tasks?
+How are autonomous LLM agent teams used to coordinate embodied robotics and navigation tasks?
+How do language-model-based agent simulations reproduce economic decisions and institutional interactions?
+What challenges arise when diverse tool interfaces and execution environments are integrated into LLM agent teams?
+What mechanisms enable LLM agents to cooperate when their knowledge and abilities differ?
+How do LLM agent systems manage competition over resources or conflicting objectives?
+How do groups of LLM agents balance cooperation and competition in mixed-incentive tasks?
+How do rule-governed negotiation and turn-taking protocols shape coordinated LLM-agent behavior?
+How can teams allocate subtasks to LLM agents based on skills, roles, and task requirements?
+How do model-driven coordination strategies choose which agent acts or communicates next?
+What trade-offs arise between centralized and peer-to-peer decision making in LLM-based multi-agent systems?
+How do static and adaptive orchestration policies affect multi-agent task completion?
+How can collaboration quality be evaluated independently of individual agent accuracy?
+How do flat, hierarchical, and hybrid architectures change information flow across LLM agent teams?
+When do team-based versus society-style organizations better support large-scale LLM-agent interaction?
+How can agent-to-agent and agent-to-tool communication work across independently built LLM systems?
+What are the benefits of sequential versus simultaneous message exchange during collaborative LLM reasoning?
+How can summarizing agents reduce communication load without discarding important evidence?
+How do shared workspaces and message-passing paradigms affect coordination between LLM agents?
+How do agents use interaction with humans or external environments to revise collaborative decisions?
+When are structured data and executable messages more reliable than natural-language communication between agents?
+What security risks arise from untrusted messages exchanged between collaborating LLM agents?
+Under what task conditions do multiple LLM agents outperform a capable single agent at the same inference budget?
+How do token use, latency, tool calls, and offline optimization cost affect efficiency comparisons of agent teams?
+When should a system route a task to a multi-agent team instead of a single agent?
+How does removing redundant agents or communication links affect the cost and quality of collaborative reasoning?
+How can a task-specific communication graph be constructed before an LLM agent team begins solving a problem?
+How can collaboration graphs adapt to task difficulty and evidence discovered during execution?
+How does selective context sharing reduce repeated reasoning and unnecessary messages in LLM teams?
+How well do optimized multi-agent workflows transfer across new tasks, model families, and tool environments?
+How does dynamically assigning specialists change the performance of heterogeneous LLM agent teams?
+How do parallel and sequential task-execution patterns affect latency and correctness in multi-agent workflows?
+How can failures in LLM multi-agent workflows be classified by responsible component, interaction stage, or system structure?
+How can an agent team identify which decisions or messages caused an erroneous final result?
+How do causal interventions and execution constraints improve the diagnosis of multi-agent failures?
+How can responsibility and failure-attribution methods be evaluated across collaborating agents?
+How can agent teams improve prompts, memories, or policies by learning from past collaborative failures?
+How can multi-agent systems revise team composition and communication structure through self-improvement?
+How can reinforcement learning and evolutionary search improve coordination over repeated multi-agent tasks?
+How do supervisor-led workflows coordinate specialized LLM agents and recover from stalled subtasks?
+How do decentralized agent teams negotiate task ownership and avoid duplicated work?
+When do nested teams and hierarchical delegation improve complex multi-agent task execution?
+How can multi-agent orchestrators re-plan and reassign work after tool failures or changing goals?
+How do shared-state models and persistent checkpoints affect reproducibility in multi-agent execution?
+What design principles distinguish agent-to-agent collaboration channels from agent-to-tool interfaces?
+How can communication protocols support discovery of external agents with appropriate capabilities?
+Which recovery mechanisms handle partial execution, tool errors, and inconsistent shared state in agent workflows?
+How should coordination overhead, failure recovery, and reliability be measured in deployed multi-agent applications?
+How does diversity in debaters' model capabilities and knowledge influence group reasoning accuracy?
+How do distinct personas and assigned perspectives change the quality of multi-agent argumentation?
+What roles do critics, judges, and moderators play in deciding the outcomes of LLM debates?
+How do sparse and fully connected debate networks affect information sharing and reasoning errors?
+How should the number and order of debate rounds be selected for difficult reasoning tasks?
+How do condensed arguments, explicit evidence, and memory access change debate outcomes?
+How do voting, consensus, and judge-based resolution rules affect final-answer reliability?
+How can multi-agent debate configurations be evaluated across domains without confounding model strength and debate design?
+Which benchmarks measure both cooperation and competition among LLM agents across different interactive tasks?
+How can distributed coordination be tested when LLM agents each observe only part of a problem?
+Which interactive environments reveal whether LLM agents proactively assist and adapt to teammates?
+How can long-horizon benchmarks distinguish useful team coordination from repeated independent actions?
+Which evaluation tasks test how LLM agent teams respond to scheduling disruptions and dependent subtasks?
+How can benchmarks compare agent communication, memory, and routing under partial observability?
+How can asynchronous software-agent collaboration be evaluated using cross-agent dependencies rather than only final test scores?
+What benchmark tasks reveal failures in sharing, updating, and restricting access to multi-agent memory?
+What kinds of annotated multi-agent execution traces help researchers identify recurring collaboration failures?
+How can datasets record which agent and which step contributed to a failed collaborative workflow?
+How can synthetic social-dialogue data be generated and used to train cooperative language agents?
+What datasets or game environments test whether agents communicate and verify private information before joint decisions?
+Which datasets capture alliance formation, private negotiation, and changing incentives in language-agent groups?
+What datasets support studying information spread and group behavior in large populations of LLM-driven social agents?
+How can data from multi-agent interactions be used to measure leakage across private communication channels?
+When do stronger individual language models reduce or reverse the benefits of multi-agent collaboration?
+Why can a team of language agents perform worse when a highly capable specialist joins it?
+How does compute allocated to multiple reasoning agents change the accuracy-efficiency trade-off relative to a single agent?
+What task and coordination properties predict whether an LLM system benefits from using more agents?
+How can coordination losses between language agents be formally defined and measured under private information?
+How does limited communication bandwidth affect the theoretical advantage of multi-agent over single-agent reasoning?
+What information-theoretic limits does task dependency structure impose on distributed LLM-agent success?
+How can an agent team learn which pairs of specialists should communicate at each reasoning step?
+How can multi-agent communication structures be improved automatically through task-level performance feedback?
+How can coordination methods capture interactions among groups of agents rather than only pairs?
+Can agents generate useful collaboration structures without costly multi-round communication during planning?
+When can multi-agent debate improve reasoning without requiring every participant to reach agreement?
+How can learned generative models produce communication networks tailored to different agent tasks?
+How can cooperating language agents reason jointly when observations arrive from different places and times?
+How can multi-agent deliberation negotiate competing preferences while preserving diversity of viewpoints?

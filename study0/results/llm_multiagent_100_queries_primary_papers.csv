@@ -1,0 +1,31 @@
+﻿seed_id,type,year,paper_title,venue,paper_url,query_id
+B01,benchmarks,2025,MultiAgentBench: Evaluating the Collaboration and Competition of LLM Agents,ACL 2025,https://aclanthology.org/2025.acl-long.421/,Q071
+B02,benchmarks,2026,SILO-BENCH: A Scalable Environment for Evaluating Distributed Coordination in Multi-Agent LLM Systems,ACL 2026,https://aclanthology.org/2026.acl-long.1354/,Q072
+B03,benchmarks,2025,Collab-Overcooked: Benchmarking and Evaluating Large Language Models as Collaborative Agents,EMNLP 2025,https://aclanthology.org/2025.emnlp-main.249/,Q073
+B04,benchmarks,2026,AgentWorld: Benchmarking Long-Horizon Collaboration of Multi-agent LLMs,COLM 2026 / arXiv,https://arxiv.org/abs/2609.31590,Q074
+B05,benchmarks,2026,"REALM-Bench: A Benchmark for Evaluating Multi-Agent Systems on Real-world, Dynamic Planning and Scheduling Tasks",KDD 2026,https://doi.org/10.1145/3770854.3785692,Q075
+B06,benchmarks,2026,MASBench: Benchmarking LLM-based Multi-Agent Collaboration under Partial Observability,arXiv preprint,https://arxiv.org/abs/2610.04672,Q076
+B07,benchmarks,2026,AsynCodeBench: Benchmarking Collaboration of Asynchronous Multi-Agent Systems in Software Engineering,arXiv preprint,https://arxiv.org/abs/2609.32662,Q077
+B08,benchmarks,2026,COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems,EMNLP 2026,https://aclanthology.org/2026.emnlp-main.1194/,Q078
+D01,datasets,2025,Why Do Multi-Agent LLM Systems Fail?,NeurIPS 2025 Datasets and Benchmarks,https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html,Q079
+D02,datasets,2025,Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems,ICML 2025,https://proceedings.mlr.press/v267/zhang25cq.html,Q080
+D03,datasets,2025,SOTOPIA-Ω: Dynamic Strategy Injection Learning and Social Instruction Following Evaluation for Social Agents,ACL 2025,https://aclanthology.org/2025.acl-long.1203/,Q081
+D04,datasets,2026,Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent LLMs,ICML 2026,https://proceedings.mlr.press/v306/li26ej.html,Q082
+D05,datasets,2026,Cooperate to Compete: Strategic Coordination in Multi-Agent Conquest,EMNLP 2026,https://aclanthology.org/2026.emnlp-main.609/,Q083
+D06,datasets,2025,MOSAIC: Modeling Social AI for Content Dissemination and Regulation in Multi-Agent Simulations,EMNLP 2025,https://aclanthology.org/2025.emnlp-main.325/,Q084
+D07,datasets,2026,AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems,IEEE Access 2026,https://doi.org/10.1109/ACCESS.2026.3704541,Q085
+T01,theory,2026,Capable language models can outgrow the benefits of collaboration,Nature Machine Intelligence 2026,https://www.nature.com/articles/s42256-026-01268-y,Q086
+T02,theory,2026,Multi-Agent Teams Hold Experts Back,ICML 2026,https://proceedings.mlr.press/v306/pappu26a.html,Q087
+T03,theory,2026,Multi-Agent Reasoning Improves Compute Efficiency: Pareto-Optimal Test-Time Scaling,ACL Student Research Workshop 2026,https://aclanthology.org/2026.acl-srw.1/,Q088
+T04,theory,2025,Towards a Science of Scaling Agent Systems,arXiv preprint (Dec 2025); journal version Jul 2026,https://arxiv.org/abs/2512.08296,Q089
+T05,theory,2026,The Collaboration Tax: How Much LLM Multi-Agent Systems Pay to Coordinate,EMNLP 2026,https://aclanthology.org/2026.emnlp-main.2031/,Q090
+T06,theory,2026,When Do Multi-Agent Systems Help? An Information Bottleneck Perspective,arXiv preprint,https://arxiv.org/abs/2607.16133,Q091
+T07,theory,2026,How Task Structure Limits Multi-Agent Success: An Information-Theoretic Analysis,arXiv preprint,https://arxiv.org/abs/2606.13733,Q092
+R01,recent work,2026,Learning Who Talks to Whom: Role-Aware Communication Topology Scheduling for Efficient LLM Multi-Agent Collaboration,arXiv preprint (Oct 19 2026),https://arxiv.org/abs/2610.25851,Q093
+R02,recent work,2026,AgentConductor: Topology Evolution for Multi-Agent Competition-Level Code Generation,ICML 2026,https://proceedings.mlr.press/v306/wang26fk.html,Q094
+R03,recent work,2026,MOC: Multi-Order Communication in LLM-based Multi-Agent Systems,ICML 2026,https://proceedings.mlr.press/v306/guan26i.html,Q095
+R04,recent work,2026,TopoDIM: One-shot Topology Generation of Diverse Interaction Modes for Multi-Agent Systems,ACL Findings 2026,https://aclanthology.org/2026.findings-acl.207/,Q096
+R05,recent work,2026,Free-MAD: Consensus-Free Multi-Agent Debate,ACL Findings 2026,https://aclanthology.org/2026.findings-acl.1600/,Q097
+R06,recent work,2026,Dynamic Generation of Multi LLM Agents Communication Topologies with Graph Diffusion Models,ACL 2026,https://aclanthology.org/2026.acl-long.1764/,Q098
+R07,recent work,2026,MACRO-LLM: LLM-Empowered Multi-Agent Collaborative Reasoning under Spatiotemporal Partial Observability,EMNLP Findings 2026,https://aclanthology.org/2026.findings-emnlp.979/,Q099
+R08,recent work,2026,Learning to Negotiate: Multi-Agent Deliberation for Collective Value Alignment in LLMs,DELITE Workshop 2026,https://aclanthology.org/2026.delite-1.4/,Q100
